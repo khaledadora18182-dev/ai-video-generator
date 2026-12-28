@@ -1,3 +1,14 @@
+
+---
+title: AI Video Generator
+emoji: 🎬
+colorFrom: blue
+colorTo: purple
+sdk: gradio
+app_file: app.py
+pinned: false
+---
+
 # AI Video Generator
 
 A beginner-friendly, open-source text-to-video starter project.
