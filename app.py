@@ -10,7 +10,38 @@ from diffusers.utils import export_to_video
 
 MODEL_ID = "THUDM/CogVideoX-2b"
 pipe = None
+SCENE_BEATS = [
+    "Opening: establish the location and introduce the main character.",
+    "Discovery: the character notices something unusual.",
+    "Approach: the character moves closer to the discovery.",
+    "First reveal: show the discovery clearly and dramatically.",
+    "Complication: something unexpected changes the situation.",
+    "Action: show the character responding to the challenge.",
+    "Climax: create the most dramatic and visually impressive moment.",
+    "Ending: finish with a memorable cinematic closing shot."
+]
 
+def create_scene_prompts(story):
+    story = (story or "").strip()
+
+    if len(story) < 10:
+        raise gr.Error("Please describe your story in at least 10 characters.")
+
+    prompts = []
+
+    for number, beat in enumerate(SCENE_BEATS, start=1):
+        prompt = (
+            f"Scene {number} of an 8-scene cinematic story. "
+            f"Overall story: {story}. "
+            f"Scene direction: {beat} "
+            "Maintain the same main character, clothing, location, "
+            "visual identity, and cinematic style throughout the story. "
+            "Photorealistic, detailed environment, natural movement, "
+            "cinematic lighting, smooth camera movement, coherent action."
+        )
+        prompts.append(f"SCENE {number}\n{prompt}")
+
+    return "\n\n".join(prompts)
 
 def get_pipeline():
     global pipe
@@ -53,6 +84,26 @@ def generate_scene(prompt, steps, guidance):
 
 
 with gr.Blocks(title="AI Video Generator") as demo:
+      gr.Markdown("## Story-to-8-Scenes Planner")
+
+    story_input = gr.Textbox(
+        label="Describe your complete story",
+        placeholder="An explorer discovers a hidden ancient Egyptian tomb...",
+        lines=3
+    )
+
+    plan_button = gr.Button("Create 8 Scene Prompts")
+
+    scene_prompts = gr.Textbox(
+        label="Your 8 Connected Scene Prompts",
+        lines=20
+    )
+
+    plan_button.click(
+        fn=create_scene_prompts,
+        inputs=story_input,
+        outputs=scene_prompts
+    ) 
     gr.Markdown(
         """
         # AI Video Generator
