@@ -1,0 +1,7 @@
+gradio>=5.0
+spaces
+diffusers>=0.32.0
+transformers>=4.46.0
+accelerate>=1.1.0
+imageio[ffmpeg]
+safetensors
