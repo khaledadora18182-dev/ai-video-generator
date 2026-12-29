@@ -98,7 +98,11 @@ with gr.Blocks(title="AI Video Generator") as demo:
         placeholder="An explorer discovers a hidden ancient Egyptian tomb...",
         lines=3
     )
-
+    character_input = gr.Textbox(
+        label="Main Character Description",
+        placeholder="A 35-year-old Egyptian archaeologist with short black hair, brown eyes, and a beige explorer jacket...",
+        lines=3
+    )
     plan_button = gr.Button("Create 8 Scene Prompts")
 
     scene_prompts = gr.Textbox(
@@ -106,11 +110,11 @@ with gr.Blocks(title="AI Video Generator") as demo:
         lines=20
     )
 
-    plan_button.click(
-        fn=create_scene_prompts,
-        inputs=story_input,
-        outputs=scene_prompts
-    )
+plan_button.click(
+    fn=create_scene_prompts,
+    inputs=[story_input, character_input],
+    outputs=scene_prompts
+)
     gr.Markdown(
         """
         # AI Video Generator
