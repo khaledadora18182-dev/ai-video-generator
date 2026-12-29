@@ -84,7 +84,7 @@ def generate_scene(prompt, steps, guidance):
 
 
 with gr.Blocks(title="AI Video Generator") as demo:
-      gr.Markdown("## Story-to-8-Scenes Planner")
+    gr.Markdown("## Story-to-8-Scenes Planner")
 
     story_input = gr.Textbox(
         label="Describe your complete story",
@@ -103,7 +103,7 @@ with gr.Blocks(title="AI Video Generator") as demo:
         fn=create_scene_prompts,
         inputs=story_input,
         outputs=scene_prompts
-    ) 
+    )
     gr.Markdown(
         """
         # AI Video Generator
