@@ -21,11 +21,16 @@ SCENE_BEATS = [
     "Ending: finish with a memorable cinematic closing shot."
 ]
 
-def create_scene_prompts(story):
+
+def create_scene_prompts(story, character):
     story = (story or "").strip()
+    character = (character or "").strip()
 
     if len(story) < 10:
         raise gr.Error("Please describe your story in at least 10 characters.")
+
+    if not character:
+        character = "A consistent main character whose appearance remains identical throughout all scenes."
 
     prompts = []
 
@@ -33,15 +38,17 @@ def create_scene_prompts(story):
         prompt = (
             f"Scene {number} of an 8-scene cinematic story. "
             f"Overall story: {story}. "
+            f"Main character: {character}. "
             f"Scene direction: {beat} "
-            "Maintain the same main character, clothing, location, "
-            "visual identity, and cinematic style throughout the story. "
+            "Keep the exact same face, age, hairstyle, clothing, "
+            "and physical appearance in every scene. "
             "Photorealistic, detailed environment, natural movement, "
             "cinematic lighting, smooth camera movement, coherent action."
         )
         prompts.append(f"SCENE {number}\n{prompt}")
 
     return "\n\n".join(prompts)
+
 
 def get_pipeline():
     global pipe
